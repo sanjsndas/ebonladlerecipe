@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Use · Ebon Ladle House</title>
+  <!-- unique theme: dark warm + copper, serif/sans blend, spacious, reading-first -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #191714;
+      color: #ece6df;
+      font-family: 'Garamond', 'Times New Roman', 'Georgia', serif;
+      line-height: 1.7;
+      padding: 0 1rem;
+    }
+
+    .wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: #211f1b;
+      box-shadow: 0 0 80px rgba(0,0,0,0.6);
+      padding: 0 2rem 3rem;
+      border-left: 1px solid #3f3a33;
+      border-right: 1px solid #3f3a33;
+    }
+
+    /* typography – unique pairing */
+    h1, h2, h3, h4, .nav-title, .hero-tagline, .card-title, .section-label {
+      font-family: 'Avenir', 'Montserrat', 'Segoe UI', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 300;
+      line-height: 1.2;
+      color: #f2e7d6;
+      border-left: 6px solid #c57f4a;
+      padding-left: 1.2rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 300;
+      margin: 2.8rem 0 1.2rem 0;
+      color: #ecdac4;
+      border-bottom: 1px solid #3f3a33;
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin: 2rem 0 0.8rem 0;
+      color: #dac29e;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+      max-width: 75ch;
+    }
+
+    a {
+      color: #dfb384;
+      text-decoration: none;
+      border-bottom: 1px dotted #5f4d38;
+    }
+
+    a:hover {
+      color: #f3dcc0;
+      border-bottom: 1px solid #c57f4a;
+    }
+
+    /* header / nav */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1rem;
+      border-bottom: 1px solid #3f3a33;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: #efdecb;
+      background: #2b2620;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px 8px 40px 8px;
+      border: 1px solid #5f4d38;
+    }
+
+    .logo span {
+      color: #c57f4a;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-family: 'Avenir', sans-serif;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a {
+      border-bottom: none;
+      color: #c1b2a0;
+    }
+
+    .nav-links a:hover {
+      color: #f2e0ca;
+    }
+
+    /* hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      padding: 2.5rem 0 3rem;
+      align-items: center;
+      border-bottom: 1px solid #2f2a24;
+    }
+
+    .hero-content h1 {
+      font-size: 3.6rem;
+      margin-bottom: 0.5rem;
+      border-left: 6px solid #c57f4a;
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      color: #c9b8a2;
+      margin: 1rem 0 1.8rem;
+      font-style: italic;
+      max-width: 80%;
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      background: #2b2620;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: #dbbd96;
+      border: 1px solid #4d3e2e;
+    }
+
+    .hero-image {
+      background: #2e2822;
+      border-radius: 40px 8px 40px 8px;
+      padding: 2rem 1rem;
+      text-align: center;
+      border: 1px solid #4d3e2e;
+      box-shadow: 0 20px 30px -10px #0b0a08;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #bdab93;
+      font-size: 0.95rem;
+    }
+
+    .hero-image .badge-img {
+      background: #3a322b;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      color: #ebd6bb;
+      border: 1px solid #7a6247;
+      font-size: 1.2rem;
+    }
+
+    .hero-image small {
+      margin-top: 1.2rem;
+      opacity: 0.7;
+    }
+
+    /* content sections */
+    .section-label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #9d886e;
+      margin: 3rem 0 0.2rem 0;
+    }
+
+    .card {
+      background: #26211c;
+      border-radius: 24px 8px 24px 8px;
+      padding: 1.8rem 1.5rem;
+      border: 1px solid #3f3830;
+      transition: all 0.15s;
+      box-shadow: 0 8px 12px -8px #0f0d0b;
+    }
+
+    .card:hover {
+      background: #2d2721;
+      border-color: #7a6247;
+    }
+
+    .card-title {
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin: 0 0 0.4rem;
+      color: #f0e0cb;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #c9b9a5;
+      margin-bottom: 0.6rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin: 2rem 0 2.5rem;
+    }
+
+    .list-categories {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.5rem;
+      margin: 1.2rem 0;
+    }
+
+    .list-categories li {
+      background: #2b2620;
+      padding: 0.2rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      border: 1px solid #463d33;
+      color: #dac29e;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #2f2a24;
+      padding: 1.2rem 0;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #efdecb;
+    }
+
+    .faq-item p {
+      margin-top: 0.4rem;
+      font-size: 1rem;
+      color: #c6b5a0;
+    }
+
+    /* newsletter */
+    .newsletter {
+      background: #1e1a16;
+      padding: 2.5rem 2rem;
+      border-radius: 40px 8px 40px 8px;
+      margin: 3rem 0 2rem;
+      border: 1px solid #3f3830;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .newsletter h3 {
+      margin: 0;
+      color: #ecdac4;
+      font-weight: 300;
+    }
+
+    .newsletter p {
+      margin: 0.2rem 0 0;
+      color: #b7a48b;
+    }
+
+    .news-input {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .news-input input {
+      background: #2b2620;
+      border: 1px solid #4d3e2e;
+      padding: 0.7rem 1.4rem;
+      border-radius: 60px;
+      color: #ece6df;
+      font-size: 1rem;
+      min-width: 220px;
+    }
+
+    .news-input button {
+      background: #c57f4a;
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      color: #1e1a16;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .news-input button:hover {
+      background: #d6945b;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #2f2a24;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #8f7d66;
+    }
+
+    .footer a {
+      color: #ab927a;
+      border-bottom: none;
+      margin: 0 0.5rem;
+    }
+
+    /* checklist style */
+    .checklist {
+      background: #1e1a16;
+      padding: 1.5rem 2rem;
+      border-radius: 30px 8px 30px 8px;
+      margin: 1.8rem 0;
+      border-left: 6px solid #c57f4a;
+    }
+
+    .checklist li {
+      list-style: none;
+      margin: 0.6rem 0;
+      padding-left: 2rem;
+      position: relative;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      color: #c57f4a;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* terms specific */
+    .terms-clause {
+      background: #1e1a16;
+      padding: 1.2rem 1.8rem;
+      border-radius: 20px 4px 20px 4px;
+      margin: 1.5rem 0;
+      border-left: 4px solid #7a6247;
+    }
+
+    .terms-clause strong {
+      color: #ecdac4;
+      font-weight: 400;
+      font-size: 1.2rem;
+    }
+
+    .terms-clause p {
+      margin-bottom: 0.2rem;
+      font-size: 1rem;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      h1 { font-size: 2.6rem; }
+    }
+    @media (max-width: 600px) {
+      .wrapper { padding: 0 1rem 2rem; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .hero-content h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="logo">EBON <span>LADLE HOUSE</span></div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html" style="color: #f2e0ca;">Terms Of Use</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+    </div>
+  </header>
+
+  <!-- terms hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tagline">⚖️ TERMS OF USE · 2026</span>
+      <h1>Using the<br>Ladle Library.</h1>
+      <p class="hero-sub">Clear, fair terms for our community. We believe in transparency — no fine-print traps, no hidden clauses.</p>
+      <p style="color: #b8a48c; max-width: 90%;">By accessing Ebon Ladle House, you agree to these terms. They exist to protect both you and our small collective, and to keep this space focused on craft, integrity, and mutual respect.</p>
+    </div>
+    <div class="hero-image">
+      <div class="badge-img">📜 ·  TERMS  ·  ⚔️</div>
+      <small>“Good faith is the foundation of every great kitchen.”</small>
+      <span style="margin-top: 0.8rem; background: #2b2620; padding: 0.2rem 1.2rem; border-radius: 30px; font-size: 0.8rem;">— last updated: 30 June 2026</span>
+    </div>
+  </section>
+
+  <!-- overview -->
+  <span class="section-label">📋 overview</span>
+  <div style="margin: 1.2rem 0 1.5rem;">
+    <p>These Terms of Use govern your use of the Ebon Ladle House website and all content, recipes, articles, and community features. We are a small, independent publisher — our terms reflect our values: honesty, respect, and a commitment to the craft.</p>
+    <p>Please read these terms carefully. If you do not agree with any part of them, please discontinue using our site. Your continued use constitutes acceptance.</p>
+  </div>
+
+  <!-- terms grid -->
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <div class="card-title">📖 Content usage</div>
+        <p>All recipes, articles, photographs, and illustrations on Ebon Ladle House are protected by copyright. You may print or save for personal, non-commercial use. Republishing, scraping, or commercial distribution without explicit permission is prohibited.</p>
+        <p style="font-size:0.9rem; color:#b7a48b;">— If you wish to share a recipe, link to the original page. We do not allow verbatim copying.</p>
+      </div>
+      <div class="card" style="margin-top:1.2rem;">
+        <div class="card-title">💬 User conduct</div>
+        <p>We welcome comments, questions, and respectful discussion. Harassment, hate speech, spam, or any form of abuse will result in an immediate ban. We reserve the right to moderate and remove content that violates these values.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-title">🔗 External links</div>
+        <p>Our site may link to external sources (e.g., ingredient producers, academic references). We are not responsible for the content or privacy practices of those third-party sites. We choose links carefully, but we cannot control what they do.</p>
+      </div>
+      <div class="card" style="margin-top:1.2rem;">
+        <div class="card-title">🛡️ Disclaimer</div>
+        <p>All recipes and techniques are tested, but we cannot guarantee results in every kitchen. You assume full responsibility for food safety, allergies, and any outcomes. We are not liable for any damages arising from the use of our content.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- detailed clauses -->
+  <span class="section-label">⚙️ detailed provisions</span>
+  <div class="terms-clause">
+    <strong>1. Intellectual Property</strong>
+    <p>All content on Ebon Ladle House — including text, recipes, photographs, videos, and graphics — is the exclusive property of Ebon Ladle House and its contributors. Unauthorised use, reproduction, or distribution is strictly forbidden. We actively protect our work.</p>
+  </div>
+  <div class="terms-clause">
+    <strong>2. User-generated content</strong>
+    <p>By submitting comments, questions, or any content to our site, you grant Ebon Ladle House a non-exclusive, royalty-free license to reproduce, modify, and display that content in connection with the website. You retain ownership, but we may use it to improve our community.</p>
+  </div>
+  <div class="terms-clause">
+    <strong>3. Privacy & data</strong>
+    <p>We collect minimal data (e.g., email addresses for newsletters). We never share or sell your data. For full details, see our <a href="privacy.html">Privacy Policy</a> and <a href="cookies.html">Cookies Policy</a>.</p>
+  </div>
+  <div class="terms-clause">
+    <strong>4. Termination</strong>
+    <p>We reserve the right to suspend or terminate access to our site at our sole discretion, without notice, for conduct that violates these Terms or is otherwise harmful to our community or mission.</p>
+  </div>
+  <div class="terms-clause">
+    <strong>5. Changes to terms</strong>
+    <p>We may update these Terms from time to time. We will post the effective date at the top of this page. Continued use after changes constitutes acceptance. We encourage you to review this page periodically.</p>
+  </div>
+
+  <!-- acceptance checklist -->
+  <span class="section-label">✅ acceptance</span>
+  <div class="checklist">
+    <ul>
+      <li>I have read and understand these Terms of Use.</li>
+      <li>I agree to use Ebon Ladle House for personal, non-commercial purposes.</li>
+      <li>I will respect the intellectual property of the collective.</li>
+      <li>I will engage with the community in good faith and with respect.</li>
+      <li>I accept that all content is provided “as is” without warranty.</li>
+    </ul>
+  </div>
+
+  <!-- contact for terms -->
+  <div style="background: #1e1a16; padding: 1.2rem 2rem; border-radius: 40px 8px 40px 8px; border: 1px solid #3f3830; margin: 1.8rem 0;">
+    <p style="margin: 0; font-size: 1.1rem;">📩 If you have any questions about these Terms, please <a href="contact.html">contact us</a> — we reply personally to every message.</p>
+  </div>
+
+  <!-- newsletter -->
+  <div class="newsletter">
+    <div><h3>✉️ The Ladle Letter</h3><p>Weekly deep-dives, rare techniques, and subscriber-only recipes.</p></div>
+    <div class="news-input">
+      <input type="email" placeholder="your e-mail">
+      <button>subscribe</button>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div>© 2026 Ebon Ladle House ·  content-first kitchen wisdom</div>
+    <div>
+      <a href="about.html">about</a> <a href="contact.html">contact</a> <a href="privacy.html">privacy</a> <a href="terms.html">terms</a>
+    </div>
+  </footer>
+
+</div> <!-- wrapper -->
+</body>
+</html>

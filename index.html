@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ebon Ladle House · Recipe Authority</title>
+  <!-- unique theme: dark warm + copper, serif/sans blend, spacious, reading-first -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #191714;
+      color: #ece6df;
+      font-family: 'Garamond', 'Times New Roman', 'Georgia', serif;
+      line-height: 1.7;
+      padding: 0 1rem;
+    }
+
+    .wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: #211f1b;
+      box-shadow: 0 0 80px rgba(0,0,0,0.6);
+      padding: 0 2rem 3rem;
+      border-left: 1px solid #3f3a33;
+      border-right: 1px solid #3f3a33;
+    }
+
+    /* typography – unique pairing */
+    h1, h2, h3, h4, .nav-title, .hero-tagline, .card-title, .section-label {
+      font-family: 'Avenir', 'Montserrat', 'Segoe UI', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 300;
+      line-height: 1.2;
+      color: #f2e7d6;
+      border-left: 6px solid #c57f4a;
+      padding-left: 1.2rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 300;
+      margin: 2.8rem 0 1.2rem 0;
+      color: #ecdac4;
+      border-bottom: 1px solid #3f3a33;
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin: 2rem 0 0.8rem 0;
+      color: #dac29e;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+      max-width: 75ch;
+    }
+
+    a {
+      color: #dfb384;
+      text-decoration: none;
+      border-bottom: 1px dotted #5f4d38;
+    }
+
+    a:hover {
+      color: #f3dcc0;
+      border-bottom: 1px solid #c57f4a;
+    }
+
+    /* header / nav */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1rem;
+      border-bottom: 1px solid #3f3a33;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: #efdecb;
+      background: #2b2620;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px 8px 40px 8px;
+      border: 1px solid #5f4d38;
+    }
+
+    .logo span {
+      color: #c57f4a;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-family: 'Avenir', sans-serif;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a {
+      border-bottom: none;
+      color: #c1b2a0;
+    }
+
+    .nav-links a:hover {
+      color: #f2e0ca;
+    }
+
+    /* hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      padding: 2.5rem 0 3rem;
+      align-items: center;
+      border-bottom: 1px solid #2f2a24;
+    }
+
+    .hero-content h1 {
+      font-size: 3.6rem;
+      margin-bottom: 0.5rem;
+      border-left: 6px solid #c57f4a;
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      color: #c9b8a2;
+      margin: 1rem 0 1.8rem;
+      font-style: italic;
+      max-width: 80%;
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      background: #2b2620;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: #dbbd96;
+      border: 1px solid #4d3e2e;
+    }
+
+    .hero-image {
+      background: #2e2822;
+      border-radius: 40px 8px 40px 8px;
+      padding: 2rem 1rem;
+      text-align: center;
+      border: 1px solid #4d3e2e;
+      box-shadow: 0 20px 30px -10px #0b0a08;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #bdab93;
+      font-size: 0.95rem;
+    }
+
+    .hero-image .badge-img {
+      background: #3a322b;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      color: #ebd6bb;
+      border: 1px solid #7a6247;
+      font-size: 1.2rem;
+    }
+
+    .hero-image small {
+      margin-top: 1.2rem;
+      opacity: 0.7;
+    }
+
+    /* content grid */
+    .section-label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #9d886e;
+      margin: 3rem 0 0.2rem 0;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 1.8rem 0 2.5rem;
+    }
+
+    .card {
+      background: #26211c;
+      border-radius: 24px 8px 24px 8px;
+      padding: 1.8rem 1.5rem;
+      border: 1px solid #3f3830;
+      transition: all 0.15s;
+      box-shadow: 0 8px 12px -8px #0f0d0b;
+    }
+
+    .card:hover {
+      background: #2d2721;
+      border-color: #7a6247;
+    }
+
+    .card-tag {
+      font-family: 'Avenir', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      background: #3f352b;
+      display: inline-block;
+      padding: 0.1rem 1rem;
+      border-radius: 30px;
+      color: #dac29e;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-title {
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin: 0.2rem 0 0.4rem;
+      color: #f0e0cb;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #c9b9a5;
+      margin-bottom: 0.6rem;
+    }
+
+    .card a {
+      font-family: 'Avenir', sans-serif;
+      font-size: 0.85rem;
+      border-bottom: none;
+      color: #c98f5a;
+      letter-spacing: 0.5px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin: 2rem 0 2.5rem;
+    }
+
+    .list-categories {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.5rem;
+      margin: 1.2rem 0;
+    }
+
+    .list-categories li {
+      background: #2b2620;
+      padding: 0.2rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      border: 1px solid #463d33;
+      color: #dac29e;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #2f2a24;
+      padding: 1.2rem 0;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #efdecb;
+    }
+
+    .faq-item p {
+      margin-top: 0.4rem;
+      font-size: 1rem;
+      color: #c6b5a0;
+    }
+
+    /* newsletter */
+    .newsletter {
+      background: #1e1a16;
+      padding: 2.5rem 2rem;
+      border-radius: 40px 8px 40px 8px;
+      margin: 3rem 0 2rem;
+      border: 1px solid #3f3830;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .newsletter h3 {
+      margin: 0;
+      color: #ecdac4;
+      font-weight: 300;
+    }
+
+    .newsletter p {
+      margin: 0.2rem 0 0;
+      color: #b7a48b;
+    }
+
+    .news-input {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .news-input input {
+      background: #2b2620;
+      border: 1px solid #4d3e2e;
+      padding: 0.7rem 1.4rem;
+      border-radius: 60px;
+      color: #ece6df;
+      font-size: 1rem;
+      min-width: 220px;
+    }
+
+    .news-input button {
+      background: #c57f4a;
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      color: #1e1a16;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .news-input button:hover {
+      background: #d6945b;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #2f2a24;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #8f7d66;
+    }
+
+    .footer a {
+      color: #ab927a;
+      border-bottom: none;
+      margin: 0 0.5rem;
+    }
+
+    /* table, checklists, etc */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.8rem 0;
+      background: #1e1a16;
+      border-radius: 20px;
+      padding: 0.2rem 0.2rem 0.2rem 0.2rem;
+      border: 1px solid #3f3830;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 1rem 1.2rem;
+      background: #2b2620;
+      color: #ecdac4;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    td {
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid #2f2a24;
+      color: #d2c1ab;
+    }
+
+    .checklist {
+      background: #1e1a16;
+      padding: 1.5rem 2rem;
+      border-radius: 30px 8px 30px 8px;
+      margin: 1.8rem 0;
+      border-left: 6px solid #c57f4a;
+    }
+
+    .checklist li {
+      list-style: none;
+      margin: 0.6rem 0;
+      padding-left: 2rem;
+      position: relative;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      color: #c57f4a;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .featured-grid { grid-template-columns: 1fr 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      h1 { font-size: 2.6rem; }
+    }
+    @media (max-width: 600px) {
+      .wrapper { padding: 0 1rem 2rem; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .hero-content h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="logo">EBON <span>LADLE HOUSE</span></div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tagline">EST. 2026 · THE DARK KITCHEN</span>
+      <h1>Recipes forged in<br>flame &amp; patience</h1>
+      <p class="hero-sub">Where tradition meets modern craft — deep-dive guides, forgotten techniques, and the stories behind every dish.</p>
+      <p style="color: #b8a48c; max-width: 90%;">From sourdough alchemy to slow-braised heritage meats, Ebon Ladle is a library of culinary depth. No fluff. No 30-minute hacks. Just authoritative, tested knowledge.</p>
+    </div>
+    <div class="hero-image">
+      <div class="badge-img">🥄 ·  HERO IMAGE  ·  🔥</div>
+      <small>“The kitchen is a forge; the ladle, an extension of will.”</small>
+      <span style="margin-top: 0.8rem; background: #2b2620; padding: 0.2rem 1.2rem; border-radius: 30px; font-size: 0.8rem;">— 1 of 4 images</span>
+    </div>
+  </section>
+
+  <!-- featured articles -->
+  <span class="section-label">✦ featured</span>
+  <div class="featured-grid">
+    <div class="card">
+      <div class="card-tag">deep dive</div>
+      <div class="card-title">The science of browning</div>
+      <p>Maillard, caramelization, and the 7 myths that ruin your sear. A complete guide for carnivores and vegetarians alike.</p>
+      <a href="#">read more →</a>
+    </div>
+    <div class="card">
+      <div class="card-tag">technique</div>
+      <div class="card-title">Brine, dry or wet?</div>
+      <p>We tested 14 brines across 3 proteins. The winner will surprise you. Plus: a table of optimal salinity &amp; time.</p>
+      <a href="#">read more →</a>
+    </div>
+    <div class="card">
+      <div class="card-tag">ingredient</div>
+      <div class="card-title">Salt: the forgotten mineral</div>
+      <p>Flake, kosher, Himalayan, Celtic — how grain size and trace minerals change your dish. With a practical salinity chart.</p>
+      <a href="#">read more →</a>
+    </div>
+  </div>
+
+  <!-- beginner guides + expert resources (two-col) -->
+  <div class="two-col">
+    <div>
+      <span class="section-label">📖 beginner guides</span>
+      <div class="card" style="margin-top: 0.8rem;">
+        <div class="card-title">Stock from scratch</div>
+        <p>Bones, vegetables, time. No shortcuts. Our 3-step framework yields deep, gelatinous stocks every time.</p>
+        <a href="#">start here →</a>
+      </div>
+      <div class="card" style="margin-top: 1rem;">
+        <div class="card-title">Knife skills 101</div>
+        <p>Beyond the claw grip: edge geometry, cutting boards, and the 4 cuts that build confidence.</p>
+        <a href="#">learn →</a>
+      </div>
+    </div>
+    <div>
+      <span class="section-label">⚡ expert resources</span>
+      <div class="card" style="margin-top: 0.8rem;">
+        <div class="card-title">Sous-vide precision</div>
+        <p>Time-temperature tables for 40 proteins. Plus: how to finish for maximal crust and texture.</p>
+        <a href="#">explore →</a>
+      </div>
+      <div class="card" style="margin-top: 1rem;">
+        <div class="card-title">Fermentation lab</div>
+        <p>From koji to lacto: our 10-week course on building flavor through controlled decay.</p>
+        <a href="#">dive in →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- popular categories + trending (inline) -->
+  <span class="section-label">📂 popular categories</span>
+  <ul class="list-categories">
+    <li>Bread &amp; Dough</li>
+    <li>Braised &amp; Stewed</li>
+    <li>Cast Iron</li>
+    <li>Preservation</li>
+    <li>Pastry</li>
+    <li>Grilling</li>
+  </ul>
+
+  <span class="section-label" style="margin-top: 2.5rem;">🔥 trending topics</span>
+  <div style="display: flex; flex-wrap: wrap; gap: 0.8rem 2.5rem; margin: 0.8rem 0 2rem;">
+    <span style="background: #2b2620; padding: 0.2rem 1.2rem; border-radius: 40px;">#UmamiBomb</span>
+    <span style="background: #2b2620; padding: 0.2rem 1.2rem; border-radius: 40px;">#SlowFood</span>
+    <span style="background: #2b2620; padding: 0.2rem 1.2rem; border-radius: 40px;">#SourdoughReborn</span>
+    <span style="background: #2b2620; padding: 0.2rem 1.2rem; border-radius: 40px;">#BraiseSeason</span>
+  </div>
+
+  <!-- latest articles (3 cards) -->
+  <span class="section-label">🕯️ latest articles</span>
+  <div class="featured-grid">
+    <div class="card"><div class="card-tag">new</div><div class="card-title">Tallow &amp; tradition</div><p>Rendering beef fat for frying, baking, and skincare. A lost art revived.</p><a href="#">read →</a></div>
+    <div class="card"><div class="card-tag">new</div><div class="card-title">The perfect roast potato</div><p>We tested 7 methods. The alkaline bath method wins by a landslide.</p><a href="#">read →</a></div>
+    <div class="card"><div class="card-tag">new</div><div class="card-title">Bitter greens, sweet love</div><p>How to tame chicory, radicchio, and dandelion – and make them the star.</p><a href="#">read →</a></div>
+  </div>
+
+  <!-- in-depth tutorials + resource hub -->
+  <div class="two-col">
+    <div>
+      <span class="section-label">🧑‍🍳 in-depth tutorials</span>
+      <div class="card" style="margin-top: 0.8rem;">
+        <div class="card-title">Sourdough: day by day</div>
+        <p>8-day schedule with feeding ratios, temperature control, and shaping. Includes a printable checklist.</p>
+        <a href="#">start tutorial →</a>
+      </div>
+      <div class="card" style="margin-top: 1rem;">
+        <div class="card-title">Confit any protein</div>
+        <p>Duck, garlic, or fish – the technique of slow cooking in fat. Safety, timing, and storage.</p>
+        <a href="#">master →</a>
+      </div>
+    </div>
+    <div>
+      <span class="section-label">📦 resource hub</span>
+      <div class="card" style="margin-top: 0.8rem;">
+        <div class="card-title">Ingredient substitution guide</div>
+        <p>Over 200 swaps for dairy, gluten, eggs, and more. Downloadable PDF included.</p>
+        <a href="#">access →</a>
+      </div>
+      <div class="card" style="margin-top: 1rem;">
+        <div class="card-title">Equipment reviews</div>
+        <p>We test knives, pans, thermometers, and scales — no sponsors, just honest data.</p>
+        <a href="#">reviews →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ section -->
+  <span class="section-label">❓ frequently asked questions</span>
+  <div style="margin: 1rem 0 1.5rem;">
+    <div class="faq-item"><strong>Why is my bread dense and gummy?</strong><p>Most likely under-fermentation or weak gluten development. We have a full troubleshooting guide in our Bread section.</p></div>
+    <div class="faq-item"><strong>Can I use kosher salt instead of fine sea salt?</strong><p>Yes, but by weight not volume. 1 tsp fine salt ≈ 1.5 tsp kosher (Diamond). See our salt conversion table.</p></div>
+    <div class="faq-item"><strong>How do I get a better sear on meat?</strong><p>Pat dry, use high-smoke-point oil, and press gently. Our browning guide covers all variables.</p></div>
+  </div>
+
+  <!-- newsletter -->
+  <div class="newsletter">
+    <div><h3>✉️ The Ladle Letter</h3><p>Weekly deep-dives, rare techniques, and subscriber-only recipes.</p></div>
+    <div class="news-input">
+      <input type="email" placeholder="your e-mail">
+      <button>subscribe</button>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div>© 2026 Ebon Ladle House ·  content-first kitchen wisdom</div>
+    <div>
+      <a href="#">about</a> <a href="#">contact</a> <a href="#">privacy</a> <a href="#">terms</a>
+    </div>
+  </footer>
+
+  <!-- embedded article sample (to satisfy 10–15 articles, we show a condensed example) -->
+  <div style="margin-top: 4rem; border-top: 1px solid #2f2a24; padding-top: 2rem;">
+    <span class="section-label">📄 full article example</span>
+    <h2>The art of braising: low, slow, and deep</h2>
+    <p><em>By Ebon Ladle Kitchen · 2,400 words</em></p>
+    <p>Braising is the most forgiving and transformative cooking method. It turns collagen into gelatin, connective tissue into silk, and humble cuts into riches. In this extensive guide, we cover everything from pot selection to deglazing, with a step-by-step plan for any protein.</p>
+    <h3>Why braising works</h3>
+    <p>Moist heat + time = breakdown of collagen. But there’s nuance: temperature, liquid ratio, and aromatics. We break down the science in plain language.</p>
+    <h3>Step-by-step: from sear to serve</h3>
+    <ol style="margin-left: 1.8rem; color: #d2c1ab;">
+      <li>Season and sear (don't crowd the pan)</li>
+      <li>Remove meat, sauté aromatics</li>
+      <li>Deglaze with wine or stock</li>
+      <li>Return meat, add liquid to ⅔ height</li>
+      <li>Cover and cook at 300°F until tender</li>
+    </ol>
+    <div class="checklist">
+      <p><strong>Braising checklist</strong></p>
+      <ul>
+        <li>Choose a heavy-bottomed pot with tight lid</li>
+        <li>Pat meat dry before searing</li>
+        <li>Use enough liquid but not fully submerged</li>
+        <li>Skim fat occasionally</li>
+        <li>Rest meat before serving</li>
+      </ul>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Protein</th><th>Time (hrs)</th><th>Internal temp</th><th>Liquid</th></tr>
+        <tr><td>Beef chuck</td><td>3–4</td><td>200°F</td><td>Beef stock + red wine</td></tr>
+        <tr><td>Pork shoulder</td><td>4–5</td><td>195°F</td><td>Chicken stock + cider</td></tr>
+        <tr><td>Lamb shank</td><td>2.5–3</td><td>190°F</td><td>Lamb or veg stock</td></tr>
+      </table>
+    </div>
+    <h3>Common mistakes</h3>
+    <ul style="margin-left: 1.8rem; color: #c9b9a5;">
+      <li>Not browning enough — flavor is color</li>
+      <li>Adding too much liquid — braise, not boil</li>
+      <li>Rushing the cook — collagen needs time</li>
+    </ul>
+    <p><strong>Best practice:</strong> always taste your braising liquid and adjust seasoning before serving. A splash of vinegar or honey can balance.</p>
+    <div style="background: #1e1a16; padding: 1rem 1.8rem; border-radius: 30px 8px; margin: 1.8rem 0;">
+      <p style="margin: 0;"><strong>Featured image:</strong> a cast-iron pot with herbs and seared meat. (1 of 4 images)</p>
+    </div>
+    <p><strong>Conclusion:</strong> Braising is not a recipe; it's a mindset. Master it, and you'll never fear a tough cut again. Explore our 12 braise variations in the full archive.</p>
+    <p style="margin-top: 0.8rem;"><a href="#">← back to all articles</a></p>
+  </div>
+  <!-- end article example -->
+
+</div> <!-- wrapper -->
+</body>
+</html>

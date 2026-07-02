@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Ebon Ladle House</title>
+  <!-- unique theme: dark warm + copper, serif/sans blend, spacious, reading-first -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #191714;
+      color: #ece6df;
+      font-family: 'Garamond', 'Times New Roman', 'Georgia', serif;
+      line-height: 1.7;
+      padding: 0 1rem;
+    }
+
+    .wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: #211f1b;
+      box-shadow: 0 0 80px rgba(0,0,0,0.6);
+      padding: 0 2rem 3rem;
+      border-left: 1px solid #3f3a33;
+      border-right: 1px solid #3f3a33;
+    }
+
+    /* typography – unique pairing */
+    h1, h2, h3, h4, .nav-title, .hero-tagline, .card-title, .section-label {
+      font-family: 'Avenir', 'Montserrat', 'Segoe UI', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 300;
+      line-height: 1.2;
+      color: #f2e7d6;
+      border-left: 6px solid #c57f4a;
+      padding-left: 1.2rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 300;
+      margin: 2.8rem 0 1.2rem 0;
+      color: #ecdac4;
+      border-bottom: 1px solid #3f3a33;
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin: 2rem 0 0.8rem 0;
+      color: #dac29e;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+      max-width: 75ch;
+    }
+
+    a {
+      color: #dfb384;
+      text-decoration: none;
+      border-bottom: 1px dotted #5f4d38;
+    }
+
+    a:hover {
+      color: #f3dcc0;
+      border-bottom: 1px solid #c57f4a;
+    }
+
+    /* header / nav */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1rem;
+      border-bottom: 1px solid #3f3a33;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: #efdecb;
+      background: #2b2620;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px 8px 40px 8px;
+      border: 1px solid #5f4d38;
+    }
+
+    .logo span {
+      color: #c57f4a;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-family: 'Avenir', sans-serif;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a {
+      border-bottom: none;
+      color: #c1b2a0;
+    }
+
+    .nav-links a:hover {
+      color: #f2e0ca;
+    }
+
+    /* hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      padding: 2.5rem 0 3rem;
+      align-items: center;
+      border-bottom: 1px solid #2f2a24;
+    }
+
+    .hero-content h1 {
+      font-size: 3.6rem;
+      margin-bottom: 0.5rem;
+      border-left: 6px solid #c57f4a;
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      color: #c9b8a2;
+      margin: 1rem 0 1.8rem;
+      font-style: italic;
+      max-width: 80%;
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      background: #2b2620;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: #dbbd96;
+      border: 1px solid #4d3e2e;
+    }
+
+    .hero-image {
+      background: #2e2822;
+      border-radius: 40px 8px 40px 8px;
+      padding: 2rem 1rem;
+      text-align: center;
+      border: 1px solid #4d3e2e;
+      box-shadow: 0 20px 30px -10px #0b0a08;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #bdab93;
+      font-size: 0.95rem;
+    }
+
+    .hero-image .badge-img {
+      background: #3a322b;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      color: #ebd6bb;
+      border: 1px solid #7a6247;
+      font-size: 1.2rem;
+    }
+
+    .hero-image small {
+      margin-top: 1.2rem;
+      opacity: 0.7;
+    }
+
+    /* content grid */
+    .section-label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #9d886e;
+      margin: 3rem 0 0.2rem 0;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 1.8rem 0 2.5rem;
+    }
+
+    .card {
+      background: #26211c;
+      border-radius: 24px 8px 24px 8px;
+      padding: 1.8rem 1.5rem;
+      border: 1px solid #3f3830;
+      transition: all 0.15s;
+      box-shadow: 0 8px 12px -8px #0f0d0b;
+    }
+
+    .card:hover {
+      background: #2d2721;
+      border-color: #7a6247;
+    }
+
+    .card-tag {
+      font-family: 'Avenir', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      background: #3f352b;
+      display: inline-block;
+      padding: 0.1rem 1rem;
+      border-radius: 30px;
+      color: #dac29e;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-title {
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin: 0.2rem 0 0.4rem;
+      color: #f0e0cb;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #c9b9a5;
+      margin-bottom: 0.6rem;
+    }
+
+    .card a {
+      font-family: 'Avenir', sans-serif;
+      font-size: 0.85rem;
+      border-bottom: none;
+      color: #c98f5a;
+      letter-spacing: 0.5px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin: 2rem 0 2.5rem;
+    }
+
+    .list-categories {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.5rem;
+      margin: 1.2rem 0;
+    }
+
+    .list-categories li {
+      background: #2b2620;
+      padding: 0.2rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      border: 1px solid #463d33;
+      color: #dac29e;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #2f2a24;
+      padding: 1.2rem 0;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #efdecb;
+    }
+
+    .faq-item p {
+      margin-top: 0.4rem;
+      font-size: 1rem;
+      color: #c6b5a0;
+    }
+
+    /* newsletter */
+    .newsletter {
+      background: #1e1a16;
+      padding: 2.5rem 2rem;
+      border-radius: 40px 8px 40px 8px;
+      margin: 3rem 0 2rem;
+      border: 1px solid #3f3830;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .newsletter h3 {
+      margin: 0;
+      color: #ecdac4;
+      font-weight: 300;
+    }
+
+    .newsletter p {
+      margin: 0.2rem 0 0;
+      color: #b7a48b;
+    }
+
+    .news-input {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .news-input input {
+      background: #2b2620;
+      border: 1px solid #4d3e2e;
+      padding: 0.7rem 1.4rem;
+      border-radius: 60px;
+      color: #ece6df;
+      font-size: 1rem;
+      min-width: 220px;
+    }
+
+    .news-input button {
+      background: #c57f4a;
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      color: #1e1a16;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .news-input button:hover {
+      background: #d6945b;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #2f2a24;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #8f7d66;
+    }
+
+    .footer a {
+      color: #ab927a;
+      border-bottom: none;
+      margin: 0 0.5rem;
+    }
+
+    /* table, checklists, etc */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.8rem 0;
+      background: #1e1a16;
+      border-radius: 20px;
+      padding: 0.2rem 0.2rem 0.2rem 0.2rem;
+      border: 1px solid #3f3830;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 1rem 1.2rem;
+      background: #2b2620;
+      color: #ecdac4;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    td {
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid #2f2a24;
+      color: #d2c1ab;
+    }
+
+    .checklist {
+      background: #1e1a16;
+      padding: 1.5rem 2rem;
+      border-radius: 30px 8px 30px 8px;
+      margin: 1.8rem 0;
+      border-left: 6px solid #c57f4a;
+    }
+
+    .checklist li {
+      list-style: none;
+      margin: 0.6rem 0;
+      padding-left: 2rem;
+      position: relative;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      color: #c57f4a;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .featured-grid { grid-template-columns: 1fr 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      h1 { font-size: 2.6rem; }
+    }
+    @media (max-width: 600px) {
+      .wrapper { padding: 0 1rem 2rem; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .hero-content h1 { font-size: 2.2rem; }
+    }
+
+    /* about specific */
+    .mission-quote {
+      font-size: 1.6rem;
+      line-height: 1.4;
+      color: #ecdac4;
+      border-left: 6px solid #c57f4a;
+      padding-left: 2rem;
+      margin: 2rem 0;
+      font-style: italic;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin: 1.8rem 0;
+    }
+    .team-card {
+      background: #26211c;
+      border-radius: 30px 8px 30px 8px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border: 1px solid #3f3830;
+    }
+    .team-card .name {
+      font-size: 1.3rem;
+      color: #f0e0cb;
+      font-weight: 400;
+    }
+    .team-card .role {
+      font-size: 0.85rem;
+      color: #b7a48b;
+      font-family: 'Avenir', sans-serif;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="logo">EBON <span>LADLE HOUSE</span></div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" style="color: #f2e0ca;">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+    </div>
+  </header>
+
+  <!-- about hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tagline">⚔️ SINCE 2026 · THE FORGE</span>
+      <h1>More than a<br>recipe site.</h1>
+      <p class="hero-sub">We are a small collective of cooks, writers, and obsessives who believe that cooking is a craft — not a chore.</p>
+      <p style="color: #b8a48c; max-width: 90%;">Ebon Ladle House exists to preserve deep knowledge, challenge shortcuts, and honour the ingredients that feed us. No ads, no influencer culture. Just fire, patience, and truth.</p>
+    </div>
+    <div class="hero-image">
+      <div class="badge-img">🔥 ·  ABOUT IMAGE  ·  🥄</div>
+      <small>“The kitchen is a forge; the ladle, an extension of will.”</small>
+      <span style="margin-top: 0.8rem; background: #2b2620; padding: 0.2rem 1.2rem; border-radius: 30px; font-size: 0.8rem;">— 1 of 4 images</span>
+    </div>
+  </section>
+
+  <!-- mission & story -->
+  <span class="section-label">📜 our mission</span>
+  <div style="margin: 1.5rem 0 2rem;">
+    <div class="mission-quote">
+      “To restore the dignity of cooking — one slow-braised dish, one naturally leavened loaf, one perfectly seared cut at a time.”
+    </div>
+    <p>We launched Ebon Ladle House in early 2026, born from a shared frustration with the noise of modern food media. Endless 30-minute meals, sponsored product placements, and recipes that prioritise speed over soul. We wanted a library — a quiet, authoritative space where technique is celebrated, ingredients are respected, and the cook is empowered.</p>
+    <p>Our name comes from the old English “ebon” (dark, heavy) and the humble ladle — the most primal of kitchen tools. It represents the weight of tradition and the simplicity of a well-used utensil.</p>
+  </div>
+
+  <!-- what we stand for (3 pillars) -->
+  <span class="section-label">🧭 what we stand for</span>
+  <div class="featured-grid">
+    <div class="card">
+      <div class="card-tag">pillar</div>
+      <div class="card-title">Craft over convenience</div>
+      <p>We don't do "quick fixes". We teach the why, not just the how. Every recipe is tested, retested, and annotated.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">pillar</div>
+      <div class="card-title">Ingredient integrity</div>
+      <p>We source from small producers, highlight seasonality, and never compromise on quality. Know your salt, know your fat.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">pillar</div>
+      <div class="card-title">Radical transparency</div>
+      <p>No affiliate links. No sponsored posts. Our reviews and guides are independent, honest, and ruthlessly unbiased.</p>
+    </div>
+  </div>
+
+  <!-- the team -->
+  <span class="section-label">👥 the kitchen collective</span>
+  <div class="team-grid">
+    <div class="team-card"><div class="name">Elias V.</div><div class="role">Editor · Braising</div><p style="font-size:0.85rem; margin-top:0.5rem;">Ex-chef, 18 years in professional kitchens.</p></div>
+    <div class="team-card"><div class="name">Mara S.</div><div class="role">Bread & Fermentation</div><p style="font-size:0.85rem; margin-top:0.5rem;">Bakery owner, sourdough evangelist.</p></div>
+    <div class="team-card"><div class="name">Julian R.</div><div class="role">Butchery & Curing</div><p style="font-size:0.85rem; margin-top:0.5rem;">Whole-animal butcher, charcutier.</p></div>
+    <div class="team-card"><div class="name">Lin W.</div><div class="role">Pastry & Confection</div><p style="font-size:0.85rem; margin-top:0.5rem;">Pastry chef, sugar artist.</p></div>
+  </div>
+
+  <!-- approach: how we work -->
+  <span class="section-label">🔬 our approach</span>
+  <div class="two-col">
+    <div>
+      <div class="card" style="margin-top:0.8rem;">
+        <div class="card-title">Tested to destruction</div>
+        <p>Every recipe goes through at least 5 rounds of testing. We change variables, document failures, and only publish when we're certain.</p>
+      </div>
+      <div class="card" style="margin-top:1rem;">
+        <div class="card-title">Science-backed technique</div>
+        <p>We consult food scientists, reference historical texts, and use modern tools (thermometers, pH meters) to validate tradition.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-top:0.8rem;">
+        <div class="card-title">Deep dives, not snippets</div>
+        <p>Our articles are long-form, detailed, and structured for learning. We believe in depth over breadth.</p>
+      </div>
+      <div class="card" style="margin-top:1rem;">
+        <div class="card-title">Community-driven</div>
+        <p>We answer every email, incorporate reader feedback, and host quarterly live cook-alongs. You are part of the kitchen.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- timeline -->
+  <span class="section-label">⏳ milestones</span>
+  <ul style="margin-left:1.8rem; color:#c9b9a5; list-style:square;">
+    <li><strong>2026</strong> — Ebon Ladle House launches with 12 cornerstone articles.</li>
+    <li><strong>2027</strong> — First printed zine: “The Salt & Fire Anthology”.</li>
+    <li><strong>2028</strong> — 100,000 monthly readers; remains ad-free.</li>
+    <li><strong>2029</strong> — Launches the “Kitchen Library” — a free digital archive of 200+ techniques.</li>
+  </ul>
+
+  <!-- FAQ / about specific -->
+  <span class="section-label">❓ about us — faq</span>
+  <div style="margin:1rem 0 1.5rem;">
+    <div class="faq-item"><strong>Are you affiliated with any brands?</strong><p>No. We accept no sponsorships, free products, or advertising. Our reviews are funded by reader contributions and our own purchases.</p></div>
+    <div class="faq-item"><strong>How can I support your work?</strong><p>Subscribe to our newsletter, share our articles, and consider a one-time contribution via our Patreon (coming soon).</p></div>
+    <div class="faq-item"><strong>Do you accept guest posts?</strong><p>Rarely. We only publish original work from our core team. However, we do feature guest essays from trusted chefs — reach out if you have a unique perspective.</p></div>
+  </div>
+
+  <!-- newsletter -->
+  <div class="newsletter">
+    <div><h3>✉️ The Ladle Letter</h3><p>Weekly deep-dives, rare techniques, and subscriber-only recipes.</p></div>
+    <div class="news-input">
+      <input type="email" placeholder="your e-mail">
+      <button>subscribe</button>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div>© 2026 Ebon Ladle House ·  content-first kitchen wisdom</div>
+    <div>
+      <a href="about.html">about</a> <a href="contact.html">contact</a> <a href="privacy.html">privacy</a> <a href="terms.html">terms</a>
+    </div>
+  </footer>
+
+</div> <!-- wrapper -->
+</body>
+</html>

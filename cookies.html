@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookies · Ebon Ladle House</title>
+  <!-- unique theme: dark warm + copper, serif/sans blend, spacious, reading-first -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #191714;
+      color: #ece6df;
+      font-family: 'Garamond', 'Times New Roman', 'Georgia', serif;
+      line-height: 1.7;
+      padding: 0 1rem;
+    }
+
+    .wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: #211f1b;
+      box-shadow: 0 0 80px rgba(0,0,0,0.6);
+      padding: 0 2rem 3rem;
+      border-left: 1px solid #3f3a33;
+      border-right: 1px solid #3f3a33;
+    }
+
+    /* typography – unique pairing */
+    h1, h2, h3, h4, .nav-title, .hero-tagline, .card-title, .section-label {
+      font-family: 'Avenir', 'Montserrat', 'Segoe UI', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 300;
+      line-height: 1.2;
+      color: #f2e7d6;
+      border-left: 6px solid #c57f4a;
+      padding-left: 1.2rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 300;
+      margin: 2.8rem 0 1.2rem 0;
+      color: #ecdac4;
+      border-bottom: 1px solid #3f3a33;
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin: 2rem 0 0.8rem 0;
+      color: #dac29e;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+      max-width: 75ch;
+    }
+
+    a {
+      color: #dfb384;
+      text-decoration: none;
+      border-bottom: 1px dotted #5f4d38;
+    }
+
+    a:hover {
+      color: #f3dcc0;
+      border-bottom: 1px solid #c57f4a;
+    }
+
+    /* header / nav */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1rem;
+      border-bottom: 1px solid #3f3a33;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: #efdecb;
+      background: #2b2620;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px 8px 40px 8px;
+      border: 1px solid #5f4d38;
+    }
+
+    .logo span {
+      color: #c57f4a;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-family: 'Avenir', sans-serif;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      border-bottom: none;
+      color: #c1b2a0;
+    }
+
+    .nav-links a:hover {
+      color: #f2e0ca;
+    }
+
+    /* hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      padding: 2.5rem 0 3rem;
+      align-items: center;
+      border-bottom: 1px solid #2f2a24;
+    }
+
+    .hero-content h1 {
+      font-size: 3.6rem;
+      margin-bottom: 0.5rem;
+      border-left: 6px solid #c57f4a;
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      color: #c9b8a2;
+      margin: 1rem 0 1.8rem;
+      font-style: italic;
+      max-width: 80%;
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      background: #2b2620;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: #dbbd96;
+      border: 1px solid #4d3e2e;
+    }
+
+    .hero-image {
+      background: #2e2822;
+      border-radius: 40px 8px 40px 8px;
+      padding: 2rem 1rem;
+      text-align: center;
+      border: 1px solid #4d3e2e;
+      box-shadow: 0 20px 30px -10px #0b0a08;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #bdab93;
+      font-size: 0.95rem;
+    }
+
+    .hero-image .badge-img {
+      background: #3a322b;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      color: #ebd6bb;
+      border: 1px solid #7a6247;
+      font-size: 1.2rem;
+    }
+
+    .hero-image small {
+      margin-top: 1.2rem;
+      opacity: 0.7;
+    }
+
+    /* content grid */
+    .section-label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #9d886e;
+      margin: 3rem 0 0.2rem 0;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 1.8rem 0 2.5rem;
+    }
+
+    .card {
+      background: #26211c;
+      border-radius: 24px 8px 24px 8px;
+      padding: 1.8rem 1.5rem;
+      border: 1px solid #3f3830;
+      transition: all 0.15s;
+      box-shadow: 0 8px 12px -8px #0f0d0b;
+    }
+
+    .card:hover {
+      background: #2d2721;
+      border-color: #7a6247;
+    }
+
+    .card-tag {
+      font-family: 'Avenir', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      background: #3f352b;
+      display: inline-block;
+      padding: 0.1rem 1rem;
+      border-radius: 30px;
+      color: #dac29e;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-title {
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin: 0.2rem 0 0.4rem;
+      color: #f0e0cb;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #c9b9a5;
+      margin-bottom: 0.6rem;
+    }
+
+    .card a {
+      font-family: 'Avenir', sans-serif;
+      font-size: 0.85rem;
+      border-bottom: none;
+      color: #c98f5a;
+      letter-spacing: 0.5px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin: 2rem 0 2.5rem;
+    }
+
+    /* Cookie specific styles */
+    .cookie-block {
+      background: #1e1a16;
+      padding: 2rem;
+      border-radius: 24px 8px 24px 8px;
+      border: 1px solid #3f3830;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .cookie-block ul {
+      margin: 1rem 0 1.2rem 1.8rem;
+      color: #c9b9a5;
+      font-size: 1.05rem;
+      list-style: square;
+    }
+
+    .cookie-block ul li {
+      margin-bottom: 0.3rem;
+    }
+
+    .cookie-block strong {
+      color: #ecdac4;
+    }
+
+    .highlight-box {
+      background: #26211c;
+      border-left: 4px solid #c57f4a;
+      padding: 1.5rem 2rem;
+      border-radius: 8px 20px 8px 20px;
+      margin: 1.8rem 0;
+    }
+
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+
+    .cookie-table th {
+      text-align: left;
+      padding: 0.8rem 0.5rem;
+      border-bottom: 2px solid #4d3e2e;
+      color: #ecdac4;
+      font-family: 'Avenir', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .cookie-table td {
+      padding: 0.7rem 0.5rem;
+      border-bottom: 1px solid #2f2a24;
+      color: #c9b9a5;
+    }
+
+    .cookie-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* newsletter */
+    .newsletter {
+      background: #1e1a16;
+      padding: 2.5rem 2rem;
+      border-radius: 40px 8px 40px 8px;
+      margin: 3rem 0 2rem;
+      border: 1px solid #3f3830;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .newsletter h3 {
+      margin: 0;
+      color: #ecdac4;
+      font-weight: 300;
+    }
+
+    .newsletter p {
+      margin: 0.2rem 0 0;
+      color: #b7a48b;
+    }
+
+    .news-input {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .news-input input {
+      background: #2b2620;
+      border: 1px solid #4d3e2e;
+      padding: 0.7rem 1.4rem;
+      border-radius: 60px;
+      color: #ece6df;
+      font-size: 1rem;
+      min-width: 220px;
+    }
+
+    .news-input button {
+      background: #c57f4a;
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      color: #1e1a16;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .news-input button:hover {
+      background: #d6945b;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #2f2a24;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #8f7d66;
+    }
+
+    .footer a {
+      color: #ab927a;
+      border-bottom: none;
+      margin: 0 0.5rem;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .featured-grid { grid-template-columns: 1fr 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      h1 { font-size: 2.6rem; }
+    }
+    @media (max-width: 600px) {
+      .wrapper { padding: 0 1rem 2rem; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .hero-content h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="logo">EBON <span>LADLE HOUSE</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+    </ul>
+  </header>
+
+  <!-- hero / page title -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tagline">🍪 COOKIES · TRANSPARENCY</span>
+      <h1>Cookies: what,<br>why, and control</h1>
+      <p class="hero-sub">We use minimal cookies to make your experience better. No surprises, no hidden trackers.</p>
+    </div>
+    <div class="hero-image">
+      <div class="badge-img">🍪 ·  COOKIES  ·  🍪</div>
+      <small>“Every crumb is explained.”</small>
+      <span style="margin-top: 0.8rem; background: #2b2620; padding: 0.2rem 1.2rem; border-radius: 30px; font-size: 0.8rem;">— 2 of 4 images</span>
+    </div>
+  </section>
+
+  <!-- cookies policy content -->
+  <span class="section-label">🍪 cookie policy</span>
+  <div class="cookie-block">
+    <p><strong>Last updated:</strong> 30 June 2026</p>
+    <p>This Cookies Policy explains what cookies are, how we use them, and how you can manage them. Ebon Ladle House (“we”, “us”, “our”) uses cookies on our website (the “Site”) to improve your experience and to understand how our Site is used.</p>
+
+    <h3>1. What are cookies?</h3>
+    <p>Cookies are small text files that are stored on your computer or mobile device when you visit a website. They are widely used to make websites work more efficiently and to provide information to the site owners.</p>
+
+    <h3>2. How we use cookies</h3>
+    <ul>
+      <li><strong>Essential cookies:</strong> These are necessary for the Site to function properly. They enable basic features like page navigation and access to secure areas.</li>
+      <li><strong>Analytics cookies:</strong> We use a minimal analytics cookie to understand how visitors interact with our Site, helping us improve content and usability. All data is anonymized.</li>
+      <li><strong>Preference cookies:</strong> These remember your preferences (e.g., language or region) to enhance your experience.</li>
+    </ul>
+
+    <h3>3. Cookies we use</h3>
+    <table class="cookie-table">
+      <thead>
+        <tr><th>Cookie name</th><th>Purpose</th><th>Duration</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>_ebon_session</td><td>Essential: maintains session state</td><td>Session</td></tr>
+        <tr><td>_ebon_pref</td><td>Remembers your preferred settings</td><td>1 year</td></tr>
+        <tr><td>_ga (anonymized)</td><td>Analytics: used to distinguish users</td><td>2 years</td></tr>
+        <tr><td>_gat (anonymized)</td><td>Analytics: throttles request rate</td><td>1 minute</td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box">
+      <p style="font-size: 1.15rem; margin: 0; color: #f0e0cb;"><strong>🔐 Your choice matters:</strong> We do not use tracking cookies for advertising or third-party profiling. You can control or delete cookies at any time through your browser settings.</p>
+    </div>
+
+    <h3>4. Managing cookies</h3>
+    <p>Most web browsers allow you to manage your cookie preferences. You can set your browser to block or delete cookies, or to alert you when a cookie is set. However, if you disable cookies, some parts of our Site may not work properly.</p>
+    <ul>
+      <li><strong>Chrome:</strong> Settings → Privacy and security → Cookies and other site data</li>
+      <li><strong>Firefox:</strong> Options → Privacy & Security → Cookies and Site Data</li>
+      <li><strong>Safari:</strong> Preferences → Privacy → Manage Website Data</li>
+      <li><strong>Edge:</strong> Settings → Cookies and site permissions</li>
+    </ul>
+
+    <h3>5. Changes to this policy</h3>
+    <p>We may update this Cookies Policy from time to time. We will notify you of any changes by posting the new policy on this page and updating the “last updated” date.</p>
+
+    <h3>6. Contact us</h3>
+    <p>If you have any questions about our use of cookies, please <a href="contact.html">contact us</a>.</p>
+  </div>
+
+  <!-- two-col: FAQ / quick links -->
+  <div class="two-col" style="margin-top: 1rem;">
+    <div>
+      <span class="section-label">🔍 cookie control</span>
+      <div class="card" style="margin-top: 0.5rem;">
+        <div class="card-tag">settings</div>
+        <div class="card-title">Manage your preferences</div>
+        <p>You can change your cookie settings at any time. Most browsers provide easy ways to block or delete cookies.</p>
+        <p><strong>Questions?</strong> privacy@ebonladle.com</p>
+        <a href="contact.html">Get in touch →</a>
+      </div>
+    </div>
+    <div>
+      <span class="section-label">📌 related policies</span>
+      <div class="card" style="margin-top: 0.5rem;">
+        <div class="card-tag">legal</div>
+        <div class="card-title">Transparency hub</div>
+        <p>Review our other policies to understand our commitment to your privacy and data protection.</p>
+        <ul style="list-style: none; padding: 0; margin-top: 0.5rem;">
+          <li>• <a href="terms.html">Terms of Service</a></li>
+          <li>• <a href="privacy.html">Privacy Policy</a></li>
+          <li>• <a href="cookies.html">Cookies Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- newsletter -->
+  <div class="newsletter">
+    <div><h3>✉️ The Ladle Letter</h3><p>Weekly deep-dives, rare techniques, and subscriber-only recipes.</p></div>
+    <div class="news-input">
+      <input type="email" placeholder="your e-mail">
+      <button>subscribe</button>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div>© 2026 Ebon Ladle House ·  content-first kitchen wisdom</div>
+    <div>
+      <a href="about.html">about</a> <a href="contact.html">contact</a> <a href="privacy.html">privacy</a> <a href="terms.html">terms</a>
+    </div>
+  </footer>
+
+</div> <!-- wrapper -->
+</body>
+</html>

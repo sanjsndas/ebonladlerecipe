@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact · Ebon Ladle House</title>
+  <!-- unique theme: dark warm + copper, serif/sans blend, spacious, reading-first -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #191714;
+      color: #ece6df;
+      font-family: 'Garamond', 'Times New Roman', 'Georgia', serif;
+      line-height: 1.7;
+      padding: 0 1rem;
+    }
+
+    .wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: #211f1b;
+      box-shadow: 0 0 80px rgba(0,0,0,0.6);
+      padding: 0 2rem 3rem;
+      border-left: 1px solid #3f3a33;
+      border-right: 1px solid #3f3a33;
+    }
+
+    /* typography – unique pairing */
+    h1, h2, h3, h4, .nav-title, .hero-tagline, .card-title, .section-label {
+      font-family: 'Avenir', 'Montserrat', 'Segoe UI', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 300;
+      line-height: 1.2;
+      color: #f2e7d6;
+      border-left: 6px solid #c57f4a;
+      padding-left: 1.2rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 300;
+      margin: 2.8rem 0 1.2rem 0;
+      color: #ecdac4;
+      border-bottom: 1px solid #3f3a33;
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin: 2rem 0 0.8rem 0;
+      color: #dac29e;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+      max-width: 75ch;
+    }
+
+    a {
+      color: #dfb384;
+      text-decoration: none;
+      border-bottom: 1px dotted #5f4d38;
+    }
+
+    a:hover {
+      color: #f3dcc0;
+      border-bottom: 1px solid #c57f4a;
+    }
+
+    /* header / nav */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1rem;
+      border-bottom: 1px solid #3f3a33;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: #efdecb;
+      background: #2b2620;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px 8px 40px 8px;
+      border: 1px solid #5f4d38;
+    }
+
+    .logo span {
+      color: #c57f4a;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-family: 'Avenir', sans-serif;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      border-bottom: none;
+      color: #c1b2a0;
+    }
+
+    .nav-links a:hover {
+      color: #f2e0ca;
+    }
+
+    /* hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      padding: 2.5rem 0 3rem;
+      align-items: center;
+      border-bottom: 1px solid #2f2a24;
+    }
+
+    .hero-content h1 {
+      font-size: 3.6rem;
+      margin-bottom: 0.5rem;
+      border-left: 6px solid #c57f4a;
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      color: #c9b8a2;
+      margin: 1rem 0 1.8rem;
+      font-style: italic;
+      max-width: 80%;
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      background: #2b2620;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: #dbbd96;
+      border: 1px solid #4d3e2e;
+    }
+
+    .hero-image {
+      background: #2e2822;
+      border-radius: 40px 8px 40px 8px;
+      padding: 2rem 1rem;
+      text-align: center;
+      border: 1px solid #4d3e2e;
+      box-shadow: 0 20px 30px -10px #0b0a08;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #bdab93;
+      font-size: 0.95rem;
+    }
+
+    .hero-image .badge-img {
+      background: #3a322b;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      color: #ebd6bb;
+      border: 1px solid #7a6247;
+      font-size: 1.2rem;
+    }
+
+    .hero-image small {
+      margin-top: 1.2rem;
+      opacity: 0.7;
+    }
+
+    /* content grid */
+    .section-label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #9d886e;
+      margin: 3rem 0 0.2rem 0;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 1.8rem 0 2.5rem;
+    }
+
+    .card {
+      background: #26211c;
+      border-radius: 24px 8px 24px 8px;
+      padding: 1.8rem 1.5rem;
+      border: 1px solid #3f3830;
+      transition: all 0.15s;
+      box-shadow: 0 8px 12px -8px #0f0d0b;
+    }
+
+    .card:hover {
+      background: #2d2721;
+      border-color: #7a6247;
+    }
+
+    .card-tag {
+      font-family: 'Avenir', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      background: #3f352b;
+      display: inline-block;
+      padding: 0.1rem 1rem;
+      border-radius: 30px;
+      color: #dac29e;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-title {
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin: 0.2rem 0 0.4rem;
+      color: #f0e0cb;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #c9b9a5;
+      margin-bottom: 0.6rem;
+    }
+
+    .card a {
+      font-family: 'Avenir', sans-serif;
+      font-size: 0.85rem;
+      border-bottom: none;
+      color: #c98f5a;
+      letter-spacing: 0.5px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin: 2rem 0 2.5rem;
+    }
+
+    /* Contact Page Specific Styles */
+    .contact-details {
+      background: #1e1a16;
+      padding: 2rem;
+      border-radius: 24px 8px 24px 8px;
+      border: 1px solid #3f3830;
+      margin-top: 1rem;
+    }
+
+    .contact-details p {
+      margin-bottom: 0.5rem;
+    }
+    .contact-details strong {
+      color: #ecdac4;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      background: #2b2620;
+      border: 1px solid #4d3e2e;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      color: #ece6df;
+      font-size: 1rem;
+      font-family: 'Garamond', serif;
+      margin-bottom: 1rem;
+    }
+
+    .contact-form textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      background: #c57f4a;
+      border: none;
+      padding: 0.8rem 2.5rem;
+      border-radius: 60px;
+      color: #1e1a16;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .contact-form button:hover {
+      background: #d6945b;
+    }
+
+    .map-placeholder {
+      background: #2e2822;
+      border-radius: 20px;
+      padding: 3rem 1rem;
+      text-align: center;
+      border: 1px solid #4d3e2e;
+      color: #bdab93;
+      margin: 1.5rem 0;
+    }
+
+    /* newsletter */
+    .newsletter {
+      background: #1e1a16;
+      padding: 2.5rem 2rem;
+      border-radius: 40px 8px 40px 8px;
+      margin: 3rem 0 2rem;
+      border: 1px solid #3f3830;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .newsletter h3 {
+      margin: 0;
+      color: #ecdac4;
+      font-weight: 300;
+    }
+
+    .newsletter p {
+      margin: 0.2rem 0 0;
+      color: #b7a48b;
+    }
+
+    .news-input {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .news-input input {
+      background: #2b2620;
+      border: 1px solid #4d3e2e;
+      padding: 0.7rem 1.4rem;
+      border-radius: 60px;
+      color: #ece6df;
+      font-size: 1rem;
+      min-width: 220px;
+    }
+
+    .news-input button {
+      background: #c57f4a;
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      color: #1e1a16;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .news-input button:hover {
+      background: #d6945b;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #2f2a24;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #8f7d66;
+    }
+
+    .footer a {
+      color: #ab927a;
+      border-bottom: none;
+      margin: 0 0.5rem;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .featured-grid { grid-template-columns: 1fr 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      h1 { font-size: 2.6rem; }
+    }
+    @media (max-width: 600px) {
+      .wrapper { padding: 0 1rem 2rem; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .hero-content h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="logo">EBON <span>LADLE HOUSE</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+    </ul>
+  </header>
+
+  <!-- hero / page title -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tagline">✉️ GET IN TOUCH</span>
+      <h1>Let's talk<br>flame &amp; flavor</h1>
+      <p class="hero-sub">Questions, collaborations, or just a good kitchen story — we're all ears. Reach out and we'll get back to you within a day.</p>
+    </div>
+    <div class="hero-image">
+      <div class="badge-img">📬 ·  CONTACT  ·  🍳</div>
+      <small>“A recipe shared is a story multiplied.”</small>
+      <span style="margin-top: 0.8rem; background: #2b2620; padding: 0.2rem 1.2rem; border-radius: 30px; font-size: 0.8rem;">— 1 of 4 images</span>
+    </div>
+  </section>
+
+  <!-- contact form & details (two-col) -->
+  <div class="two-col">
+    <div>
+      <span class="section-label">📝 send a message</span>
+      <div class="contact-details" style="background: transparent; padding: 0; border: none;">
+        <p style="color: #b8a48c;">We love hearing from our readers. Whether it's a question about a recipe, a suggestion, or a partnership inquiry, use the form below.</p>
+        <form class="contact-form">
+          <input type="text" placeholder="Your name" required>
+          <input type="email" placeholder="Your email address" required>
+          <input type="text" placeholder="Subject">
+          <textarea placeholder="Tell us what's on your mind..."></textarea>
+          <button type="submit">Send message →</button>
+        </form>
+      </div>
+    </div>
+    <div>
+      <span class="section-label">📍 find us</span>
+      <div class="contact-details">
+        <p><strong>📍 Ebon Ladle House</strong><br>
+        42 Forge Street,<br>
+        Kitchen District, NY 10013</p>
+        <p><strong>📞 Phone:</strong> +1 (555) 427-2338</p>
+        <p><strong>✉️ Email:</strong> hello@ebonladle.com</p>
+        <p><strong>🕐 Hours:</strong> Mon–Fri 10am–6pm (EST)</p>
+        <div class="map-placeholder">
+          🗺️ [Interactive Map Placeholder]<br>
+          <span style="font-size: 0.8rem; opacity: 0.7;">(Image 2 of 4)</span>
+        </div>
+        <p style="font-size: 0.9rem; color: #9d886e; margin-top: 0.5rem;">We're nestled in the heart of the culinary district, just a stone's throw from the historic market.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- about section (expanded) -->
+  <span class="section-label">📖 about the house</span>
+  <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 2.5rem; margin: 1rem 0 2rem;">
+    <div>
+      <h2 style="border-bottom: none; margin: 0 0 1rem 0;">More than a recipe site</h2>
+      <p>Ebon Ladle House was founded in 2026 by a collective of chefs, food scientists, and storytellers who believe that cooking is a craft — not a chore. We're here to restore the depth, patience, and joy that modern kitchens often lack.</p>
+      <p>Our content is rigorously tested, meticulously researched, and written with a voice that respects both tradition and curiosity. We don't chase trends; we chase flavor.</p>
+      <p>From our kitchen to yours, we invite you to cook slowly, taste deeply, and share generously.</p>
+    </div>
+    <div>
+      <div class="card" style="margin-top: 0;">
+        <div class="card-tag">our values</div>
+        <div class="card-title">Quality over speed</div>
+        <p>Every recipe is tested at least 5 times. We believe in technique over convenience, and flavor over flash.</p>
+        <div style="margin-top: 1.2rem;">
+          <span style="background: #3f352b; padding: 0.1rem 1rem; border-radius: 30px; font-size: 0.8rem; color: #dac29e;">#NoShortcuts</span>
+          <span style="background: #3f352b; padding: 0.1rem 1rem; border-radius: 30px; font-size: 0.8rem; color: #dac29e; margin-left: 0.5rem;">#SeasonalWisdom</span>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 1rem;">
+        <div class="card-tag">team</div>
+        <div class="card-title">The Ladle Collective</div>
+        <p>Four core contributors — a butcher, a baker, a forager, and a historian — each bringing unique expertise.</p>
+        <a href="#">meet the team →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ section (contact-specific) -->
+  <span class="section-label">💬 frequently asked</span>
+  <div style="margin: 1rem 0 1.5rem;">
+    <div class="faq-item"><strong>How do I submit a recipe idea?</strong><p>We're always open to guest contributions! Use the contact form above with "Recipe Idea" as the subject. Please include a brief description and any relevant photos.</p></div>
+    <div class="faq-item"><strong>Do you do product reviews or sponsorships?</strong><p>We occasionally review equipment, but we never accept payment for positive reviews. Our integrity is our currency. For partnership inquiries, email us directly.</p></div>
+    <div class="faq-item"><strong>Can I republish your content?</strong><p>We kindly ask that you reach out for permission. We're generally open to sharing, but we require proper attribution and a link back to the original.</p></div>
+  </div>
+
+  <!-- newsletter -->
+  <div class="newsletter">
+    <div><h3>✉️ The Ladle Letter</h3><p>Weekly deep-dives, rare techniques, and subscriber-only recipes.</p></div>
+    <div class="news-input">
+      <input type="email" placeholder="your e-mail">
+      <button>subscribe</button>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div>© 2026 Ebon Ladle House ·  content-first kitchen wisdom</div>
+    <div>
+      <a href="about.html">about</a> <a href="contact.html">contact</a> <a href="privacy.html">privacy</a> <a href="terms.html">terms</a>
+    </div>
+  </footer>
+
+</div> <!-- wrapper -->
+</body>
+</html>
